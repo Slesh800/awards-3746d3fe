@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "43 23 * * *"   # 7:43 AM China time
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [check_awards.py, publish.py, .github/workflows/daily.yml]
 permissions:
   contents: write
 concurrency: daily-check
