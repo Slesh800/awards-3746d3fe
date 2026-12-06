@@ -1,0 +1,33 @@
+name: Daily contract award check
+on:
+  schedule:
+    - cron: "43 23 * * *"   # 7:43 AM China time
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check USAspending for new awards
+        env:
+          ALERT_DATA_DIR: ${{ github.workspace }}/data
+        run: python3 check_awards.py --days 150
+      - name: Build page and send phone alerts
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python3 publish.py
+      - name: Save alerts and page
+        run: |
+          git config user.name "award-alerts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet || git commit -m "Daily check $(date -u +%F)"
+          git push
