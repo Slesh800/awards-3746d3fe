@@ -35,7 +35,7 @@ def build_page(alerts, run):
     e = html.escape
     trs = []
     for a in rows:
-        flag = '<span class="flag">Under $15</span>' if a.get("under_15") else ""
+        flag = '<span class="flag" title="Stock under $15">🚩</span>' if a.get("under_15") else ""
         chk = '<span class="chk" title="Matched only through the parent-company field; check it">check match</span>' if a.get("match_check") else ""
         link = a.get("link") or ""
         name = f'<a href="{e(link)}" target="_blank" rel="noopener">{e(a.get("company") or "–")}</a>' if link.startswith("https://") else e(a.get("company") or "–")
@@ -44,7 +44,7 @@ def build_page(alerts, run):
         desc = e((a.get("description") or "").capitalize())
         trs.append(
             f'<tr class="{"low" if a.get("under_15") else ""}">'
-            f'<td class="co">{name}<div class="sub">{sub} {chk}</div>{flag}<details><summary>Details</summary><p>{desc}</p>'
+            f'<td class="fl">{flag}</td><td class="co">{name}<div class="sub">{sub} {chk}</div><details><summary>Details</summary><p>{desc}</p>'
             f'<p>Award ID {e(a.get("award_id") or "")} · {e(a.get("sub_agency") or "")} · Performance {fdate(a.get("start_date"))} to {fdate(a.get("end_date"))}</p></details></td>'
             f'<td class="n">{price}</td><td>{fdate(a.get("signed_date"))}</td><td class="n">{money(a.get("amount"))}</td>'
             f'<td class="tk">{e(a.get("ticker") or "–")}</td><td>{e(a.get("agency") or "–")}</td>'
@@ -75,22 +75,23 @@ table{{border-collapse:collapse;min-width:900px;width:100%;font-variant-numeric:
 th{{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--bg);position:sticky;top:0}}
 td{{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}}
 td.n,th.n{{text-align:right;white-space:nowrap}}
-td.co,th.co{{position:sticky;left:0;background:var(--bg);min-width:150px;max-width:170px;white-space:normal;box-shadow:1px 0 0 var(--line)}}
+td.fl,th.fl{{position:sticky;left:0;z-index:1;background:var(--bg);width:30px;min-width:30px;padding:10px 2px 10px 8px;text-align:center}}
+td.co,th.co{{position:sticky;left:30px;background:var(--bg);min-width:150px;max-width:170px;white-space:normal;box-shadow:1px 0 0 var(--line)}}
 td.co a{{color:var(--fg);font-weight:600;text-decoration:none}}.sub{{color:var(--mut);font-size:12px}}
-.tk{{font-weight:700}}.flag{{display:inline-block;margin-top:4px;background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}}
+.tk{{font-weight:700}}.flag{{font-size:14px}}
 .chk{{color:var(--amb)}}details{{font-size:12px;color:var(--mut);margin-top:4px}}details p{{margin:4px 0}}
 .empty{{padding:16px;color:var(--mut)}}footer{{padding:16px;color:var(--mut);font-size:12px}}
 </style></head><body>
 <header><h1>Contract award alerts</h1>
 <p class="meta">{len(rows)} alerts · {low} under $15 a share · last check {e(ran)} (China time)</p></header>
 <div class="bar"><label><input type="checkbox" id="low"> Only under $15</label><label><input type="checkbox" id="fut"> Only future start</label></div>
-<div class="wrap"><table><thead><tr><th class="co">Company</th><th class="n">Price</th><th>Signed</th><th class="n">Award</th><th>Ticker</th><th>Agency</th><th class="n">Market cap</th><th>Takes effect</th></tr></thead>
-<tbody id="rows">{''.join(trs) or '<tr><td class="empty" colspan="8">No alerts yet.</td></tr>'}</tbody></table></div>
+<div class="wrap"><table><thead><tr><th class="fl" title="Under $15">🚩</th><th class="co">Company</th><th class="n">Price</th><th>Signed</th><th class="n">Award</th><th>Ticker</th><th>Agency</th><th class="n">Market cap</th><th>Takes effect</th></tr></thead>
+<tbody id="rows">{''.join(trs) or '<tr><td class="empty" colspan="9">No alerts yet.</td></tr>'}</tbody></table></div>
 <footer>Public companies worth under $10B winning new federal contracts of $30M or more, from USAspending.gov. Price and market cap are as of when each alert was found. Defense contracts appear on USAspending about 90 days after signing. "Check match" means the stock was linked only through USAspending's parent-company field and the names differ.</footer>
 <script>
 var low=document.getElementById('low'),fut=document.getElementById('fut');
-function f(){{var rs=document.querySelectorAll('#rows tr');for(var i=0;i<rs.length;i++){{var r=rs[i],c=r.cells;if(c.length<8)continue;
-var h=(low.checked&&!r.classList.contains('low'))||(fut.checked&&c[7].textContent==='Immediately');r.style.display=h?'none':'';}}}}
+function f(){{var rs=document.querySelectorAll('#rows tr');for(var i=0;i<rs.length;i++){{var r=rs[i],c=r.cells;if(c.length<9)continue;
+var h=(low.checked&&!r.classList.contains('low'))||(fut.checked&&c[8].textContent==='Immediately');r.style.display=h?'none':'';}}}}
 low.onchange=f;fut.onchange=f;
 </script></body></html>"""
 
