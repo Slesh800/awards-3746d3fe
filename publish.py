@@ -121,5 +121,13 @@ if __name__ == "__main__":
     alerts = load("alerts_all.json", [])
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     open(os.path.join(ROOT, "docs", "index.html"), "w").write(build_page(alerts, load("last_run.json", {})))
-    push(load("new_alerts.json", []), os.environ.get("PAGE_URL", ""))
+    page = os.environ.get("PAGE_URL", "")
+    test_flag = os.path.join(DATA, "send_test_push")
+    if os.path.exists(test_flag) and os.environ.get("NTFY_TOPIC"):
+        urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{os.environ['NTFY_TOPIC']}",
+            "GitHub can reach your phone. Daily alerts arrive here around 7:45 AM. Tap to open the alerts page.".encode(),
+            {"Title": "Test from GitHub: contract alerts are connected", "Tags": "moneybag", "Click": page}), timeout=30).read()
+        os.remove(test_flag)
+        print("test push sent")
+    push(load("new_alerts.json", []), page)
     print("page built,", len(alerts), "alerts")
