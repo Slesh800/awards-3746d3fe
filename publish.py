@@ -46,7 +46,7 @@ def build_page(alerts, run):
             f'<tr class="{"low" if a.get("under_15") else ""}">'
             f'<td class="fl">{flag}</td><td class="co">{name}<div class="sub">{sub} {chk}</div><details><summary>Details</summary><p>{desc}</p>'
             f'<p>Award ID {e(a.get("award_id") or "")} · {e(a.get("sub_agency") or "")} · Performance {fdate(a.get("start_date"))} to {fdate(a.get("end_date"))}</p></details></td>'
-            f'<td class="n">{price}</td><td>{fdate(a.get("signed_date"))}</td><td class="n">{money(a.get("amount"))}</td>'
+            f'<td class="n" data-v="{a.get("share_price") or 0}">{price}</td><td data-v="{e(a.get("signed_date") or "")}">{fdate(a.get("signed_date"))}</td><td class="n" data-v="{a.get("amount") or 0}">{money(a.get("amount"))}</td>'
             f'<td class="tk">{e(a.get("ticker") or "–")}</td><td>{e(a.get("agency") or "–")}</td>'
             f'<td class="n">{money(a.get("market_cap"))}</td><td>{fdate(a.get("effective"))}</td></tr>')
     ran = run.get("ran_at", "")
@@ -80,12 +80,13 @@ td.co,th.co{{position:sticky;left:30px;background:var(--bg);min-width:150px;max-
 td.co a{{color:var(--fg);font-weight:600;text-decoration:none}}.sub{{color:var(--mut);font-size:12px}}
 .tk{{font-weight:700}}.flag{{font-size:14px}}
 .chk{{color:var(--amb)}}details{{font-size:12px;color:var(--mut);margin-top:4px}}details p{{margin:4px 0}}
+th.s{{cursor:pointer;color:var(--fg);text-decoration:underline dotted;-webkit-tap-highlight-color:transparent}}th.s i{{font-style:normal;margin-left:3px}}
 .empty{{padding:16px;color:var(--mut)}}footer{{padding:16px;color:var(--mut);font-size:12px}}
 </style></head><body>
 <header><h1>Contract award alerts</h1>
 <p class="meta">{len(rows)} alerts · {low} under $15 a share · last check {e(ran)} (China time)</p></header>
 <div class="bar"><label><input type="checkbox" id="low"> Only under $15</label><label><input type="checkbox" id="fut"> Only future start</label></div>
-<div class="wrap"><table><thead><tr><th class="fl" title="Under $15">🚩</th><th class="co">Company</th><th class="n">Price</th><th>Signed</th><th class="n">Award</th><th>Ticker</th><th>Agency</th><th class="n">Market cap</th><th>Takes effect</th></tr></thead>
+<div class="wrap"><table><thead><tr><th class="fl" title="Under $15">🚩</th><th class="co">Company</th><th class="n s" data-c="2" data-t="n">Price<i></i></th><th class="s" data-c="3" data-t="s">Signed<i></i></th><th class="n s" data-c="4" data-t="n">Award<i></i></th><th>Ticker</th><th>Agency</th><th class="n">Market cap</th><th>Takes effect</th></tr></thead>
 <tbody id="rows">{''.join(trs) or '<tr><td class="empty" colspan="9">No alerts yet.</td></tr>'}</tbody></table></div>
 <footer>Public companies worth under $10B winning new federal contracts of $30M or more, from USAspending.gov. Price and market cap are as of when each alert was found. Defense contracts appear on USAspending about 90 days after signing. "Check match" means the stock was linked only through USAspending's parent-company field and the names differ.</footer>
 <script>
@@ -93,6 +94,12 @@ var low=document.getElementById('low'),fut=document.getElementById('fut');
 function f(){{var rs=document.querySelectorAll('#rows tr');for(var i=0;i<rs.length;i++){{var r=rs[i],c=r.cells;if(c.length<9)continue;
 var h=(low.checked&&!r.classList.contains('low'))||(fut.checked&&c[8].textContent==='Immediately');r.style.display=h?'none':'';}}}}
 low.onchange=f;fut.onchange=f;
+var ths=document.querySelectorAll('th.s'),cur=null,dir=-1;
+for(var j=0;j<ths.length;j++){{ths[j].onclick=function(){{var th=this,c=+th.getAttribute('data-c'),num=th.getAttribute('data-t')==='n';
+dir=(cur===th)?-dir:-1;cur=th;for(var k=0;k<ths.length;k++)ths[k].querySelector('i').textContent='';th.querySelector('i').textContent=dir<0?'▼':'▲';
+var tb=document.getElementById('rows'),rs=Array.prototype.slice.call(tb.rows).filter(function(r){{return r.cells.length>=9;}});
+rs.sort(function(a,b){{var x=a.cells[c].getAttribute('data-v'),y=b.cells[c].getAttribute('data-v');if(num){{x=+x;y=+y;}}return x<y?-dir:x>y?dir:0;}});
+for(var m=0;m<rs.length;m++)tb.appendChild(rs[m]);}};}}
 </script></body></html>"""
 
 
