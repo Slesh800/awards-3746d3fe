@@ -1,6 +1,6 @@
 # Contract award alerts
 
-Updated Dec 10, 2026 11:32 UTC. 35 alerts stored, 4 flagged under $15 a share.
+Updated Dec 11, 2026 12:18 UTC. 35 alerts stored, 4 flagged under $15 a share.
 
 Public companies worth under $10B winning new federal contracts of $30M or more (USAspending.gov). Price and market cap are as of when each alert was found.
 
