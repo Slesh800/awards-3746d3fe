@@ -1,11 +1,12 @@
 # Contract award alerts
 
-Updated Dec 11, 2026 12:18 UTC. 35 alerts stored, 4 flagged under $15 a share.
+Updated Dec 12, 2026 12:28 UTC. 36 alerts stored, 4 flagged under $15 a share.
 
 Public companies worth under $10B winning new federal contracts of $30M or more (USAspending.gov). Price and market cap are as of when each alert was found.
 
 | Company | Price | Signed | Award | Ticker | Agency | Market cap | Takes effect |
 |---|---|---|---|---|---|---|---|
+| [THE GEO GROUP, INC.](https://www.usaspending.gov/award/CONT_AWD_70CDCR26FR0000107_7012_70CDCR20D00000012_7012) | $33.48 | 2026-08-05 | $59.5M | GEO | Department of Homeland Security | $4.43B | Immediately |
 | [SCIENCE APPLICATIONS INTERNATIONAL CORPORATION](https://www.usaspending.gov/award/CONT_AWD_2099AC26F00075_2099_2032H523A00010_2050) | $169.67 | 2026-09-30 | $49.2M | SAIC | Department of the Treasury | $7.12B | Immediately |
 | [V2X SYSTEMS LLC](https://www.usaspending.gov/award/CONT_AWD_15JPSS26C00000450_1501_-NONE-_-NONE-) | $80.71 | 2026-09-23 | $166.6M | VVX | Department of Justice | $2.53B | Immediately |
 | [AMENTUM TECHNOLOGY, INC.](https://www.usaspending.gov/award/CONT_AWD_80LARC26FA020_8000_80LARC24DA009_8000) | $25.70 | 2026-09-18 | $38.7M | AMTM | National Aeronautics and Space Administration | $6.29B | Immediately |
