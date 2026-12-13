@@ -137,5 +137,18 @@ if __name__ == "__main__":
             {"Title": "Test from GitHub: contract alerts are connected", "Tags": "moneybag", "Click": page}), timeout=30).read()
         os.remove(test_flag)
         print("test push sent")
-    push(load("new_alerts.json", []), page)
+    new = load("new_alerts.json", [])
+    push(new, page)
+    # Once per China-time day, say "no new alerts" so silence never means "broken".
+    today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).date().isoformat()
+    hb_path = os.path.join(DATA, "last_daily_ping.txt")
+    last = open(hb_path).read().strip() if os.path.exists(hb_path) else ""
+    if new:
+        open(hb_path, "w").write(today)
+    elif last != today and os.environ.get("NTFY_TOPIC"):
+        urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{os.environ['NTFY_TOPIC']}",
+            f"Checked USAspending: no new $30M+ contracts for public companies under $10B. {len(alerts)} alerts stored.".encode(),
+            {"Title": "No new contract alerts today", "Priority": "low", "Tags": "white_check_mark", "Click": page}), timeout=30).read()
+        open(hb_path, "w").write(today)
+        print("daily no-alert ping sent")
     print("page built,", len(alerts), "alerts")
