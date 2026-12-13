@@ -148,7 +148,7 @@ if __name__ == "__main__":
     elif last != today and os.environ.get("NTFY_TOPIC"):
         urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{os.environ['NTFY_TOPIC']}",
             f"Checked USAspending: no new $30M+ contracts for public companies under $10B. {len(alerts)} alerts stored.".encode(),
-            {"Title": "No new contract alerts today", "Priority": "low", "Tags": "white_check_mark", "Click": page}), timeout=30).read()
+            {"Title": "No new contract alerts today", "Tags": "white_check_mark", "Click": page}), timeout=30).read()
         open(hb_path, "w").write(today)
         print("daily no-alert ping sent")
     print("page built,", len(alerts), "alerts")
