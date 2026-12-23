@@ -1,1 +1,28 @@
-[]
+[
+ {
+  "award_id": "FA862926FB074",
+  "doc_id": "CONT_AWD_FA862926FB074_9700_FA862926DB008_9700",
+  "company": "AEROVIRONMENT, INC",
+  "parent_company": "AEROVIRONMENT, INC",
+  "public_name": "AeroVironment Inc",
+  "ticker": "AVAV",
+  "exchange": "NasdaqGS",
+  "matched_on": "recipient",
+  "match_check": false,
+  "amount": 310242000.0,
+  "ceiling": null,
+  "agency": "Department of Defense",
+  "sub_agency": "Department of the Air Force",
+  "signed_date": "2026-09-23",
+  "start_date": "2026-09-23",
+  "end_date": "2027-09-22",
+  "effective": "Immediately",
+  "description": "SEMINOLE SUAS",
+  "share_price": 139.39,
+  "market_cap": 7083477670,
+  "under_15": false,
+  "sba_small_business": false,
+  "link": "https://www.usaspending.gov/award/CONT_AWD_FA862926FB074_9700_FA862926DB008_9700",
+  "found_at": "2026-12-23T12:40:43Z"
+ }
+]
