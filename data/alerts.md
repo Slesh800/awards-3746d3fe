@@ -1,11 +1,12 @@
 # Contract award alerts
 
-Updated Dec 29, 2026 01:17 UTC. 38 alerts stored, 4 flagged under $15 a share.
+Updated Dec 29, 2026 13:59 UTC. 39 alerts stored, 4 flagged under $15 a share.
 
 Public companies worth under $10B winning new federal contracts of $30M or more (USAspending.gov). Price and market cap are as of when each alert was found.
 
 | Company | Price | Signed | Award | Ticker | Agency | Market cap | Takes effect |
 |---|---|---|---|---|---|---|---|
+| [METALLUS INC.](https://www.usaspending.gov/award/CONT_AWD_SP800026F0074_9700_SP800026D0032_9700) | $17.10 | 2026-09-29 | $125.5M | MTUS | Department of Defense | $705.5M | Immediately |
 | [KENNAMETAL INC.](https://www.usaspending.gov/award/CONT_AWD_SP800026C0018_9700_-NONE-_-NONE-) | $25.35 | 2026-09-24 | $31.6M | KMT | Department of Defense | $1.95B | Immediately |
 | [AEROVIRONMENT, INC](https://www.usaspending.gov/award/CONT_AWD_FA862926FB074_9700_FA862926DB008_9700) | $139.39 | 2026-09-23 | $310.2M | AVAV | Department of Defense | $7.08B | Immediately |
 | [THE GEO GROUP, INC.](https://www.usaspending.gov/award/CONT_AWD_70CDCR26FR0000107_7012_70CDCR20D00000012_7012) | $33.48 | 2026-08-05 | $59.5M | GEO | Department of Homeland Security | $4.43B | Immediately |
