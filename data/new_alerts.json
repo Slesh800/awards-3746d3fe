@@ -1,1 +1,28 @@
-[]
+[
+ {
+  "award_id": "70CDCR26FR0000111",
+  "doc_id": "CONT_AWD_70CDCR26FR0000111_7012_HSCEDM17D00009_7012",
+  "company": "THE GEO GROUP, INC.",
+  "parent_company": "THE GEO GROUP, INC.",
+  "public_name": "GEO GROUP INC",
+  "ticker": "GEO",
+  "exchange": "NYSE",
+  "matched_on": "recipient",
+  "match_check": false,
+  "amount": 47484200.0,
+  "ceiling": null,
+  "agency": "Department of Homeland Security",
+  "sub_agency": "U.S. Immigration and Customs Enforcement",
+  "signed_date": "2026-08-31",
+  "start_date": "2026-08-18",
+  "end_date": "2027-03-31",
+  "effective": "Immediately",
+  "description": "THE PURPOSE OF THIS TASK ORDER IS TO PROVIDE DETENTION AND TRANSPORTATION SERVICES AT MONTGOMERY PROCESSING CENTER IN HOUSTON, TX.",
+  "share_price": 33.92,
+  "market_cap": 4489977782,
+  "under_15": false,
+  "sba_small_business": false,
+  "link": "https://www.usaspending.gov/award/CONT_AWD_70CDCR26FR0000111_7012_HSCEDM17D00009_7012",
+  "found_at": "2026-12-30T13:11:04Z"
+ }
+]
